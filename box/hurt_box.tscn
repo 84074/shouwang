@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://nbgoxag5qgba"]
+
+[ext_resource type="Script" uid="uid://c8ptb61rgnuk4" path="res://enemy/hurt_box.gd" id="1_7p0uj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mm1bc"]
+radius = 40.792156
+
+[node name="HurtBox" type="Area2D" unique_id=1694181151]
+script = ExtResource("1_7p0uj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=333987612]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_mm1bc")
+debug_color = Color(0, 0.023333311, 0.7, 0.41960785)

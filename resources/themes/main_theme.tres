@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://bt7ftqs4rmxag"]
+
+[ext_resource type="FontFile" uid="uid://in0k8u4mqfvj" path="res://assets/fonts/文心喜乐体.ttf" id="1_x2ak3"]
+
+[resource]
+default_font = ExtResource("1_x2ak3")
+Button/font_sizes/font_size = 64

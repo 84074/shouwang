@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bgjnuggr0khjc"]
+
+[ext_resource type="Theme" uid="uid://bt7ftqs4rmxag" path="res://resources/themes/main_theme.tres" id="1_m8n2l"]
+[ext_resource type="Script" uid="uid://dfkssjno61toe" path="res://main/retry/retry.gd" id="2_kay4p"]
+
+[node name="Retry" type="Control" unique_id=1831381387]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_m8n2l")
+script = ExtResource("2_kay4p")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1889414838]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5058824)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=159947689]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -164.0
+offset_top = -75.0
+offset_right = 164.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RestartButton" type="Button" parent="VBoxContainer" unique_id=1657856761]
+layout_mode = 2
+text = "重新开始"
+
+[node name="BackButton" type="Button" parent="VBoxContainer" unique_id=259056523]
+layout_mode = 2
+text = "返回主界面"

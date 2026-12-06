@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://dtujme1qhgk00"]
+
+[ext_resource type="Script" uid="uid://c8r3wbgldbrkb" path="res://main/start/start_menu.gd" id="1_sryu3"]
+[ext_resource type="Theme" uid="uid://bt7ftqs4rmxag" path="res://resources/themes/main_theme.tres" id="1_swli2"]
+[ext_resource type="Texture2D" uid="uid://bwsroppvoords" path="res://assets/pics/ning/idle_side.png" id="3_fjqfr"]
+[ext_resource type="Texture2D" uid="uid://dhq5ojd38rysj" path="res://assets/pics/ui/start.png" id="3_r335t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r335t"]
+atlas = ExtResource("3_fjqfr")
+region = Rect2(80, 32, 89, 197)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_601ab"]
+atlas = ExtResource("3_r335t")
+region = Rect2(839, 504, 589, 508)
+
+[node name="StartMenu" type="Control" unique_id=307340368]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_swli2")
+script = ExtResource("1_sryu3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=169216459]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6431373)
+
+[node name="Label" type="Label" parent="." unique_id=1561692168]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -256.0
+offset_top = 72.0
+offset_right = 256.0
+offset_bottom = 329.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 256
+text = "守汪"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1675954643]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -50.5
+offset_right = 36.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=1155200204]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "开始游戏"
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer" unique_id=1957264579]
+visible = false
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "设置"
+
+[node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=243758333]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "退出游戏"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=84274399]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 160.0
+offset_right = 369.0
+offset_bottom = 357.0
+scale = Vector2(2.5, 2.5)
+texture = SubResource("AtlasTexture_r335t")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1328958329]
+layout_mode = 0
+offset_left = 1352.0
+offset_top = 440.0
+offset_right = 1849.0
+offset_bottom = 948.0
+scale = Vector2(0.4, 0.4)
+texture = SubResource("AtlasTexture_601ab")

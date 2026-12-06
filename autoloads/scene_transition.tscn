@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c6gnd57vwyfag"]
+
+[ext_resource type="Script" uid="uid://4umiw4figld5" path="res://autoloads/scene_transition.gd" id="1_8c6xq"]
+[ext_resource type="Shader" uid="uid://dux6ytgffijm1" path="res://resources/shader/bark_feedback.gdshader" id="3_on86r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sqfbh"]
+shader = ExtResource("3_on86r")
+shader_parameter/base_color = Color(1, 1, 1, 0.3)
+shader_parameter/active_color = Color(0.5, 0.5, 0.5, 0.8)
+shader_parameter/active_intensity = 0.0
+shader_parameter/radius = 0.5
+shader_parameter/softness = 0.4
+
+[node name="SceneTransition" type="CanvasLayer" unique_id=1777829715]
+script = ExtResource("1_8c6xq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1230368777]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=1093672890]
+material = SubResource("ShaderMaterial_sqfbh")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

@@ -1,0 +1,1775 @@
+[gd_scene format=3 uid="uid://bf3ek1fg6hgmf"]
+
+[ext_resource type="Script" uid="uid://bgeu10l33ds5j" path="res://dog/dog.gd" id="1_32roj"]
+[ext_resource type="Theme" uid="uid://bt7ftqs4rmxag" path="res://resources/themes/main_theme.tres" id="1_a4nhy"]
+[ext_resource type="Script" uid="uid://di1dyn81c1q58" path="res://main/tutorial/tutorial.gd" id="2_ss8ca"]
+[ext_resource type="Script" uid="uid://cyo61mmu87ofx" path="res://dog/player_stats.gd" id="2_unwqt"]
+[ext_resource type="Texture2D" uid="uid://sxt82hk51l37" path="res://assets/pics/dog/dog_idle.png" id="3_a4nhy"]
+[ext_resource type="Script" uid="uid://b5jo3mbabs4c" path="res://dog/camera_2d.gd" id="4_wodse"]
+[ext_resource type="Script" uid="uid://cpt5qj1s7tihc" path="res://dog/dog_state_machine.gd" id="5_ss8ca"]
+[ext_resource type="Script" uid="uid://bmklg5o4beumc" path="res://dog/dog_state_idle.gd" id="6_1rfrx"]
+[ext_resource type="Script" uid="uid://di48hh5x21yue" path="res://dog/dog_state_run.gd" id="7_mgskr"]
+[ext_resource type="Script" uid="uid://b86mgx7qhup6j" path="res://dog/dog_state_bark.gd" id="8_75lxu"]
+[ext_resource type="Script" uid="uid://bbu6kr2w2j1lv" path="res://dog/dog_state_howl.gd" id="9_4p1is"]
+[ext_resource type="Texture2D" uid="uid://bwp28kf7ywv8c" path="res://assets/pics/dog/dog_bark.png" id="10_rmfri"]
+[ext_resource type="Texture2D" uid="uid://bxq1eqdejjkor" path="res://assets/pics/dog/dog_run.png" id="11_vi6h7"]
+[ext_resource type="AudioStream" uid="uid://bgbyaqwo7342u" path="res://assets/audio/dog_bark.mp3" id="12_fu7wx"]
+[ext_resource type="Script" uid="uid://cnv3xrohrx5is" path="res://dog/bark_area.gd" id="13_s38wq"]
+[ext_resource type="Script" uid="uid://clib6x3lqrpv0" path="res://dog/howl_area.gd" id="14_w8axv"]
+[ext_resource type="Texture2D" uid="uid://ddupt076260c4" path="res://assets/inputs/Tilemap/tilemap_white.png" id="16_wodse"]
+[ext_resource type="Texture2D" uid="uid://cbf5tm74sshfk" path="res://assets/inputs/Tilemap/tilemap_white_packed.png" id="18_1rfrx"]
+[ext_resource type="FontFile" uid="uid://in0k8u4mqfvj" path="res://assets/fonts/文心喜乐体.ttf" id="19_1rfrx"]
+[ext_resource type="Script" uid="uid://cr0kafvq10twa" path="res://master/master.gd" id="20_aprvg"]
+[ext_resource type="Texture2D" uid="uid://t5dirxxtbqbo" path="res://assets/pics/ning/walk_up.png" id="21_sdigs"]
+[ext_resource type="Texture2D" uid="uid://n257ge8ug0c0" path="res://assets/pics/ning/idle_down.png" id="22_v6lfa"]
+[ext_resource type="Texture2D" uid="uid://bwsroppvoords" path="res://assets/pics/ning/idle_side.png" id="23_5n1ho"]
+[ext_resource type="Texture2D" uid="uid://sinn5pprplk0" path="res://assets/pics/ning/idle_up.png" id="24_aim7o"]
+[ext_resource type="Texture2D" uid="uid://oqr5rtpvedxj" path="res://assets/pics/enemy/master_run_down.png" id="25_gp0wf"]
+[ext_resource type="AudioStream" uid="uid://gsu4uuyg3hjt" path="res://assets/audio/footsteps.mp3" id="26_winl2"]
+[ext_resource type="Texture2D" uid="uid://dxt4kdmrvapfu" path="res://assets/pics/enemy/master_run_side.png" id="27_77xt6"]
+[ext_resource type="Texture2D" uid="uid://csrl0soa6bmvg" path="res://assets/pics/enemy/master_run_up.png" id="28_7eetx"]
+[ext_resource type="Texture2D" uid="uid://dqm4ej24lp6pk" path="res://assets/pics/ning/walk_down.png" id="29_bnrsl"]
+[ext_resource type="Texture2D" uid="uid://dxn08apv2cm5u" path="res://assets/pics/ning/walk_side.png" id="30_pldfe"]
+[ext_resource type="Script" uid="uid://b2a53x0vwdcfb" path="res://master/master_state_machine.gd" id="31_5x455"]
+[ext_resource type="Script" uid="uid://dejukks070ddl" path="res://master/master_state_idle.gd" id="32_wn41h"]
+[ext_resource type="Script" uid="uid://caqwk3s7ikm8y" path="res://master/master_state_follow.gd" id="33_ute2j"]
+[ext_resource type="Script" uid="uid://cdrru6bjj2b13" path="res://master/master_state_away.gd" id="34_dgn6j"]
+[ext_resource type="Script" uid="uid://be305yrknfysk" path="res://master/master_state_walk.gd" id="35_gsk3c"]
+[ext_resource type="Script" uid="uid://ctfd1m51s64ow" path="res://master/vision_area.gd" id="36_yd68n"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_lsgl3"]
+vertices = PackedVector2Array(1821.7031, 185.89844, 1798.2813, 990, 138, 990, 138, 170.09375)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(128, 160, 1832, 176, 1808, 1000, 128, 1000)])
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 33.01515
+
+[sub_resource type="Gradient" id="Gradient_i32ua"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4kxuq"]
+gradient = SubResource("Gradient_i32ua")
+width = 768
+height = 768
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Animation" id="Animation_lddrl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_a4nhy")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:hframes")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Bark:volume_db")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Bark:pitch_scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.6]
+}
+
+[sub_resource type="Animation" id="Animation_jyipq"]
+resource_name = "bark"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:vframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("10_rmfri")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.09999998, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 2, 4, 6, 8, 9]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Bark")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Bark:volume_db")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Bark:pitch_scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.6]
+}
+
+[sub_resource type="Animation" id="Animation_0cd14"]
+resource_name = "howl"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:vframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("10_rmfri")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.09999998, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 2, 4, 6, 8, 9]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Bark")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Bark:volume_db")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Bark:pitch_scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.8]
+}
+
+[sub_resource type="Animation" id="Animation_41yn4"]
+resource_name = "idle_down"
+length = 1.3
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_a4nhy")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:hframes")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_wq87u"]
+resource_name = "idle_side"
+length = 1.3
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_a4nhy")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:hframes")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_k7gfe"]
+resource_name = "idle_up"
+length = 1.3
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_a4nhy")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:hframes")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_c01gv"]
+resource_name = "run_down"
+length = 1.25
+loop_mode = 1
+step = 0.08
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:vframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("11_vi6h7")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.24, 0.32, 0.39999998, 0.48, 0.56, 0.64, 0.71999997, 0.79999995, 0.88, 0.96, 1.04, 1.12, 1.1999999, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 24]
+}
+
+[sub_resource type="Animation" id="Animation_lhpd1"]
+resource_name = "run_side"
+length = 1.25
+loop_mode = 1
+step = 0.08
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:vframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("11_vi6h7")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.24, 0.32, 0.39999998, 0.48, 0.56, 0.64, 0.71999997, 0.79999995, 0.88, 0.96, 1.04, 1.12, 1.1999999, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 24]
+}
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_weca3"]
+load_path = "res://.godot/imported/dog_run_up.png-0a639d2659fe05e9ad21f24fd6cd0468.ctex"
+
+[sub_resource type="Animation" id="Animation_535d0"]
+resource_name = "run_up"
+length = 0.48
+loop_mode = 1
+step = 0.08
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:vframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CompressedTexture2D_weca3")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.24, 0.32, 0.39999998, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3gpg0"]
+_data = {
+&"RESET": SubResource("Animation_lddrl"),
+&"bark": SubResource("Animation_jyipq"),
+&"howl": SubResource("Animation_0cd14"),
+&"idle_down": SubResource("Animation_41yn4"),
+&"idle_side": SubResource("Animation_wq87u"),
+&"idle_up": SubResource("Animation_k7gfe"),
+&"run_down": SubResource("Animation_c01gv"),
+&"run_side": SubResource("Animation_lhpd1"),
+&"run_up": SubResource("Animation_535d0")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mti6b"]
+radius = 500.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2gn3a"]
+radius = 800.0
+
+[sub_resource type="Animation" id="Animation_7mtcc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("21_sdigs")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_uf266"]
+resource_name = "idle_down"
+length = 0.7
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("22_v6lfa")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+
+[sub_resource type="Animation" id="Animation_pip68"]
+resource_name = "idle_side"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("23_5n1ho")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_c1d2h"]
+resource_name = "idle_up"
+length = 0.7
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("24_aim7o")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+
+[sub_resource type="Animation" id="Animation_w71wt"]
+resource_name = "run_down"
+length = 0.7
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("25_gp0wf")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer2D")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 1.155106,
+"start_offset": 5.4956923,
+"stream": ExtResource("26_winl2")
+}, {
+"end_offset": 1.155106,
+"start_offset": 5.4956923,
+"stream": ExtResource("26_winl2")
+}],
+"times": PackedFloat32Array(0, 0.4)
+}
+tracks/4/use_blend = false
+
+[sub_resource type="Animation" id="Animation_5r4rb"]
+resource_name = "run_side"
+length = 0.7
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("27_77xt6")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer2D")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 1.155106,
+"start_offset": 5.4956923,
+"stream": ExtResource("26_winl2")
+}, {
+"end_offset": 1.155106,
+"start_offset": 5.4956923,
+"stream": ExtResource("26_winl2")
+}],
+"times": PackedFloat32Array(0, 0.4)
+}
+tracks/4/use_blend = false
+
+[sub_resource type="Animation" id="Animation_2kssd"]
+resource_name = "run_up"
+length = 0.7
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("28_7eetx")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer2D")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 1.155106,
+"start_offset": 5.4956923,
+"stream": ExtResource("26_winl2")
+}, {
+"end_offset": 1.155106,
+"start_offset": 5.4956923,
+"stream": ExtResource("26_winl2")
+}],
+"times": PackedFloat32Array(0, 0.4)
+}
+tracks/4/use_blend = false
+
+[sub_resource type="Animation" id="Animation_sw44h"]
+resource_name = "walk_down"
+length = 1.4
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("29_bnrsl")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+
+[sub_resource type="Animation" id="Animation_8svdt"]
+resource_name = "walk_side"
+length = 1.2
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("30_pldfe")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_nthfx"]
+resource_name = "walk_up"
+length = 1.4
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("21_sdigs")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vli2o"]
+_data = {
+&"RESET": SubResource("Animation_7mtcc"),
+&"idle_down": SubResource("Animation_uf266"),
+&"idle_side": SubResource("Animation_pip68"),
+&"idle_up": SubResource("Animation_c1d2h"),
+&"run_down": SubResource("Animation_w71wt"),
+&"run_side": SubResource("Animation_5r4rb"),
+&"run_up": SubResource("Animation_2kssd"),
+&"walk_down": SubResource("Animation_sw44h"),
+&"walk_side": SubResource("Animation_8svdt"),
+&"walk_up": SubResource("Animation_nthfx")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hwngj"]
+radius = 46.0
+
+[node name="Tutorial" type="Control" unique_id=1242976950]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_a4nhy")
+script = ExtResource("2_ss8ca")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=778359443]
+navigation_polygon = SubResource("NavigationPolygon_lsgl3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=4312132]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.7058824)
+
+[node name="Dog" type="CharacterBody2D" parent="." unique_id=1767305025]
+position = Vector2(960, 540)
+collision_mask = 262
+script = ExtResource("1_32roj")
+run_speed = 0.0
+
+[node name="Stats" type="Node" parent="Dog" unique_id=1846536913]
+script = ExtResource("2_unwqt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dog" unique_id=1152288664]
+position = Vector2(0, 9)
+shape = SubResource("CircleShape2D_4kxuq")
+
+[node name="Sprite2D" type="Sprite2D" parent="Dog" unique_id=243783870]
+texture = ExtResource("3_a4nhy")
+hframes = 4
+vframes = 4
+
+[node name="PointLight2D" type="PointLight2D" parent="Dog" unique_id=602642564]
+color = Color(1, 0.932, 0.83, 1)
+energy = 1.28
+texture = SubResource("GradientTexture2D_4kxuq")
+
+[node name="Camera2D" type="Camera2D" parent="Dog" unique_id=1299701363]
+limit_smoothed = true
+script = ExtResource("4_wodse")
+
+[node name="DogStateMachine" type="Node" parent="Dog" unique_id=571919248]
+script = ExtResource("5_ss8ca")
+metadata/_custom_type_script = "uid://cpt5qj1s7tihc"
+
+[node name="DogStateIdle" type="Node" parent="Dog/DogStateMachine" unique_id=884341241]
+script = ExtResource("6_1rfrx")
+metadata/_custom_type_script = "uid://bmklg5o4beumc"
+
+[node name="DogStateRun" type="Node" parent="Dog/DogStateMachine" unique_id=536200116]
+script = ExtResource("7_mgskr")
+metadata/_custom_type_script = "uid://di48hh5x21yue"
+
+[node name="DogStateBark" type="Node" parent="Dog/DogStateMachine" unique_id=320238267]
+script = ExtResource("8_75lxu")
+metadata/_custom_type_script = "uid://b86mgx7qhup6j"
+
+[node name="DogStateHowl" type="Node" parent="Dog/DogStateMachine" unique_id=2006618090]
+script = ExtResource("9_4p1is")
+metadata/_custom_type_script = "uid://bbu6kr2w2j1lv"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Dog" unique_id=700043432]
+libraries/ = SubResource("AnimationLibrary_3gpg0")
+
+[node name="Bark" type="AudioStreamPlayer2D" parent="Dog" unique_id=796691282]
+stream = ExtResource("12_fu7wx")
+pitch_scale = 1.6
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Dog" unique_id=988155106]
+volume_db = 0.2
+pitch_scale = 0.6
+
+[node name="BarkArea" type="Area2D" parent="Dog" unique_id=560385491]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("13_s38wq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dog/BarkArea" unique_id=695591127]
+shape = SubResource("CircleShape2D_mti6b")
+debug_color = Color(0.86317575, 2.4161108, 0.58912843, 0.19607843)
+
+[node name="HowlArea" type="Area2D" parent="Dog" unique_id=249553236]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("14_w8axv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dog/HowlArea" unique_id=1532185903]
+shape = SubResource("CircleShape2D_2gn3a")
+debug_color = Color(0.36878654, 0, 0.0018671937, 0.19607843)
+
+[node name="Step1" type="Control" parent="." unique_id=799153281]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1296.0
+offset_top = 168.0
+offset_right = 1296.0
+offset_bottom = 168.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Direction" type="Control" parent="Step1" unique_id=1726371805]
+anchors_preset = 0
+offset_left = -792.0
+offset_top = -296.0
+offset_right = -752.0
+offset_bottom = -256.0
+
+[node name="W" type="Sprite2D" parent="Step1/Direction" unique_id=1541442197]
+position = Vector2(615, 400)
+scale = Vector2(5, 5)
+texture = ExtResource("16_wodse")
+region_enabled = true
+region_rect = Rect2(308, 172, 11, 11)
+
+[node name="A" type="Sprite2D" parent="Step1/Direction" unique_id=681485586]
+position = Vector2(536.00006, 472)
+scale = Vector2(5, 5)
+texture = ExtResource("16_wodse")
+region_enabled = true
+region_rect = Rect2(308, 189, 11, 11)
+
+[node name="S" type="Sprite2D" parent="Step1/Direction" unique_id=1097558647]
+position = Vector2(616, 472)
+scale = Vector2(5, 5)
+texture = ExtResource("16_wodse")
+region_enabled = true
+region_rect = Rect2(325, 189, 11, 11)
+
+[node name="D" type="Sprite2D" parent="Step1/Direction" unique_id=1835020474]
+position = Vector2(696, 472)
+scale = Vector2(5, 5)
+texture = ExtResource("16_wodse")
+region_enabled = true
+region_rect = Rect2(342, 189, 11, 11)
+
+[node name="Direction2" type="Control" parent="Step1" unique_id=691660177]
+anchors_preset = 0
+offset_left = -312.0
+offset_top = -320.0
+offset_right = -272.0
+offset_bottom = -280.0
+
+[node name="上" type="Sprite2D" parent="Step1/Direction2" unique_id=1185183623]
+position = Vector2(615, 400)
+scale = Vector2(5, 5)
+texture = ExtResource("16_wodse")
+region_enabled = true
+region_rect = Rect2(529, 206, 11, 11)
+
+[node name="左" type="Sprite2D" parent="Step1/Direction2" unique_id=864347954]
+position = Vector2(536.00006, 472)
+scale = Vector2(5, 5)
+texture = ExtResource("16_wodse")
+region_enabled = true
+region_rect = Rect2(563, 206, 11, 11)
+
+[node name="下" type="Sprite2D" parent="Step1/Direction2" unique_id=1239997339]
+position = Vector2(616, 472)
+scale = Vector2(5, 5)
+texture = ExtResource("16_wodse")
+region_enabled = true
+region_rect = Rect2(546, 206, 11, 11)
+
+[node name="右" type="Sprite2D" parent="Step1/Direction2" unique_id=1488407398]
+position = Vector2(696, 472)
+scale = Vector2(5, 5)
+texture = ExtResource("16_wodse")
+region_enabled = true
+region_rect = Rect2(529, 206, 11, 11)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Step1" unique_id=1697676178]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 64
+text = "
+
+或者
+
+控制移动"
+
+[node name="Step2" type="Control" parent="." unique_id=978951630]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = 176.0
+offset_right = 120.0
+offset_bottom = 176.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Step2" unique_id=2124392227]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 64
+text = "短按空格键，小狗小狗叫
+长按空格键，小狗大狗叫
+"
+
+[node name="Space" type="Sprite2D" parent="Step2" unique_id=986643979]
+position = Vector2(224.00012, 336)
+scale = Vector2(5, 5)
+texture = ExtResource("18_1rfrx")
+region_enabled = true
+region_rect = Rect2(498, 226, 44, 12)
+
+[node name="Label" type="Label" parent="Step2/Space" unique_id=1382059044]
+offset_left = -12.800024
+offset_top = -3.1999998
+offset_right = 11.199976
+offset_bottom = 5.8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("19_1rfrx")
+theme_override_font_sizes/font_size = 8
+text = "Space"
+
+[node name="Step3" type="Control" parent="." unique_id=1747020492]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1200.0
+offset_top = 168.0
+offset_right = -104.0
+offset_bottom = 168.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Step3" unique_id=1538437560]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = 32.0
+offset_right = 56.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 64
+text = "“小狗叫”和“大狗叫”
+的影响范围和功能是不一样的"
+
+[node name="Step4" type="Control" parent="." unique_id=1791605327]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 136.0
+offset_top = 456.0
+offset_right = -1240.0
+offset_bottom = 456.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Master2" type="CharacterBody2D" parent="Step4" unique_id=168884795]
+position = Vector2(1008, 64)
+collision_layer = 2
+collision_mask = 263
+script = ExtResource("20_aprvg")
+
+[node name="Sprite2D" type="Sprite2D" parent="Step4/Master2" unique_id=54595347]
+texture = ExtResource("21_sdigs")
+hframes = 4
+vframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Step4/Master2" unique_id=1689553406]
+libraries/ = SubResource("AnimationLibrary_vli2o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step4/Master2" unique_id=1311752501]
+position = Vector2(0, 39)
+shape = SubResource("CircleShape2D_hwngj")
+
+[node name="MasterStateMachine" type="Node" parent="Step4/Master2" unique_id=1860146025]
+script = ExtResource("31_5x455")
+metadata/_custom_type_script = "uid://b2a53x0vwdcfb"
+
+[node name="MasterStateIdle" type="Node" parent="Step4/Master2/MasterStateMachine" unique_id=957160889]
+script = ExtResource("32_wn41h")
+metadata/_custom_type_script = "uid://dejukks070ddl"
+
+[node name="MasterStateFollow" type="Node" parent="Step4/Master2/MasterStateMachine" unique_id=23025714]
+script = ExtResource("33_ute2j")
+metadata/_custom_type_script = "uid://caqwk3s7ikm8y"
+
+[node name="MasterStateAway" type="Node" parent="Step4/Master2/MasterStateMachine" unique_id=728283480]
+script = ExtResource("34_dgn6j")
+metadata/_custom_type_script = "uid://cdrru6bjj2b13"
+
+[node name="MasterStateWalk" type="Node" parent="Step4/Master2/MasterStateMachine" unique_id=495968673]
+script = ExtResource("35_gsk3c")
+metadata/_custom_type_script = "uid://be305yrknfysk"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Step4/Master2" unique_id=1703517875]
+path_desired_distance = 4.0
+target_desired_distance = 50.0
+
+[node name="VisionArea" type="Area2D" parent="Step4/Master2" unique_id=53985211]
+rotation = -1.5707964
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("36_yd68n")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Step4/Master2/VisionArea" unique_id=648478230]
+build_mode = 1
+polygon = PackedVector2Array(0, 0, 392, -128, 440, -104, 480, -64, 496, 0, 480, 64, 440, 104, 392, 128)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Step4/Master2" unique_id=876847290]
+volume_db = -80.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Step4" unique_id=244008519]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 64
+text = "“小狗叫”只能被附近的主人听到，不会吸引敌人"
+
+[node name="Step5" type="Control" parent="." unique_id=1698142436]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1272.0
+offset_top = 416.0
+offset_right = -64.0
+offset_bottom = 416.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Master" type="CharacterBody2D" parent="Step5" unique_id=2115463692]
+position = Vector2(-512, 112)
+collision_layer = 2
+collision_mask = 263
+script = ExtResource("20_aprvg")
+
+[node name="Sprite2D" type="Sprite2D" parent="Step5/Master" unique_id=2000776475]
+texture = ExtResource("21_sdigs")
+hframes = 4
+vframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Step5/Master" unique_id=998554616]
+libraries/ = SubResource("AnimationLibrary_vli2o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step5/Master" unique_id=2025929477]
+position = Vector2(0, 39)
+shape = SubResource("CircleShape2D_hwngj")
+
+[node name="MasterStateMachine" type="Node" parent="Step5/Master" unique_id=13457294]
+script = ExtResource("31_5x455")
+metadata/_custom_type_script = "uid://b2a53x0vwdcfb"
+
+[node name="MasterStateIdle" type="Node" parent="Step5/Master/MasterStateMachine" unique_id=1714176725]
+script = ExtResource("32_wn41h")
+metadata/_custom_type_script = "uid://dejukks070ddl"
+
+[node name="MasterStateFollow" type="Node" parent="Step5/Master/MasterStateMachine" unique_id=596775408]
+script = ExtResource("33_ute2j")
+metadata/_custom_type_script = "uid://caqwk3s7ikm8y"
+
+[node name="MasterStateAway" type="Node" parent="Step5/Master/MasterStateMachine" unique_id=474913793]
+script = ExtResource("34_dgn6j")
+metadata/_custom_type_script = "uid://cdrru6bjj2b13"
+
+[node name="MasterStateWalk" type="Node" parent="Step5/Master/MasterStateMachine" unique_id=1633176303]
+script = ExtResource("35_gsk3c")
+metadata/_custom_type_script = "uid://be305yrknfysk"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Step5/Master" unique_id=2140633493]
+path_desired_distance = 4.0
+target_desired_distance = 50.0
+
+[node name="VisionArea" type="Area2D" parent="Step5/Master" unique_id=904439533]
+rotation = -1.5707964
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("36_yd68n")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Step5/Master/VisionArea" unique_id=1919012045]
+build_mode = 1
+polygon = PackedVector2Array(0, 0, 392, -128, 440, -104, 480, -64, 496, 0, 480, 64, 440, 104, 392, 128)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Step5/Master" unique_id=190066832]
+volume_db = -80.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Step5" unique_id=1663455675]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 64
+text = "“大狗叫”则会吸引远处的敌人，同时提醒主人远离危险"
+
+[node name="Step6" type="Control" parent="." unique_id=1255008437]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Step6" unique_id=907215138]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 728.0
+offset_top = 680.0
+offset_right = 728.0
+offset_bottom = 680.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 64
+text = "准备好开始了吗？"
+
+[node name="ContinueButton" type="Button" parent="." unique_id=1712602332]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 256.0
+offset_top = -200.0
+offset_right = 392.0
+offset_bottom = -127.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "继续"
+
+[node name="FrontStepButton" type="Button" parent="." unique_id=1450899530]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -200.0
+offset_right = -264.0
+offset_bottom = -127.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "上一步"
+
+[node name="StartButton" type="Button" parent="." unique_id=618100044]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -248.0
+offset_right = 112.0
+offset_bottom = -175.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "开始游戏"

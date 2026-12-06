@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dgcewcxo2kdd"]
+
+[ext_resource type="AudioStream" uid="uid://b6jhouowpg828" path="res://assets/audio/chinesezenmusic-chinese-bamboo-flute-peaceful-zen-music-613938.mp3" id="1_q6jg3"]
+[ext_resource type="Script" uid="uid://decbntecwd3mr" path="res://autoloads/global_stream_player.gd" id="2_24w67"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=1335421480]
+stream = ExtResource("1_q6jg3")
+autoplay = true
+script = ExtResource("2_24w67")

@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://dkhvh32sx2d04"]
+
+[ext_resource type="Theme" uid="uid://bt7ftqs4rmxag" path="res://resources/themes/main_theme.tres" id="1_wt2u0"]
+[ext_resource type="Script" uid="uid://1k0vx7imlu5l" path="res://main/volume/volume.gd" id="1_x50oq"]
+[ext_resource type="Script" uid="uid://bqunekkq517fj" path="res://main/volume/panel_container.gd" id="2_wt2u0"]
+
+[node name="Volume" type="Control" unique_id=1427468776]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_wt2u0")
+script = ExtResource("1_x50oq")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1774940364]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -516.0
+offset_top = -47.0
+offset_right = 516.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_wt2u0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1805244600]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=124940570]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "音量设置"
+
+[node name="MasterRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1048792]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/MasterRow" unique_id=1131503083]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "主音量"
+
+[node name="HSlider" type="HSlider" parent="PanelContainer/VBoxContainer/MasterRow" unique_id=235243550]
+custom_minimum_size = Vector2(512, 64)
+layout_mode = 2
+value = 50.0
+
+[node name="LabelValue" type="Label" parent="PanelContainer/VBoxContainer/MasterRow" unique_id=459137765]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "100%"
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=870472819]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/MusicRow" unique_id=595350022]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "主音量"
+
+[node name="HSlider" type="HSlider" parent="PanelContainer/VBoxContainer/MusicRow" unique_id=1380650908]
+custom_minimum_size = Vector2(512, 64)
+layout_mode = 2
+value = 50.0
+
+[node name="LabelValue" type="Label" parent="PanelContainer/VBoxContainer/MusicRow" unique_id=1392948630]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=803850620]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/SfxRow" unique_id=834136834]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "主音量"
+
+[node name="HSlider" type="HSlider" parent="PanelContainer/VBoxContainer/SfxRow" unique_id=1992345639]
+custom_minimum_size = Vector2(512, 64)
+layout_mode = 2
+value = 50.0
+
+[node name="LabelValue" type="Label" parent="PanelContainer/VBoxContainer/SfxRow" unique_id=162911115]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "100%"
+horizontal_alignment = 2
+
+[node name="DogBarkRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=22217513]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/DogBarkRow" unique_id=1019953713]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "主音量"
+
+[node name="HSlider" type="HSlider" parent="PanelContainer/VBoxContainer/DogBarkRow" unique_id=1268795285]
+custom_minimum_size = Vector2(512, 64)
+layout_mode = 2
+value = 50.0
+
+[node name="LabelValue" type="Label" parent="PanelContainer/VBoxContainer/DogBarkRow" unique_id=952449084]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "100%"
+horizontal_alignment = 2
+
+[node name="CloseButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=538734486]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "返回"
